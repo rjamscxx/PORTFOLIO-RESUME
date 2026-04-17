@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<meta name="description" content="Robert James Cabansay — No-Code App Builder helping Filipino businesses thrive with custom apps."/>
+<title>Robert James Cabansay — No-Code App Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0C0C0A;--bg2:#131310;--bg3:#1B1B17;--bg4:#232320;
+  --gold:#C9922A;--gold2:#E8B84B;--gdim:rgba(201,146,42,0.12);--gbdr:rgba(201,146,42,0.26);
+  --cr:#F5F1E8;--c70:rgba(245,241,232,0.7);--c45:rgba(245,241,232,0.45);
+  --c20:rgba(245,241,232,0.2);--c08:rgba(245,241,232,0.08);--c04:rgba(245,241,232,0.04);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{font-family:var(--sans);background:var(--bg);color:var(--cr);-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:break-word;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+
+.glow{position:fixed;top:-220px;left:50%;transform:translateX(-50%);width:800px;height:520px;
+  background:radial-gradient(ellipse,rgba(201,146,42,0.055) 0%,transparent 68%);pointer-events:none;z-index:0;}
+.page{max-width:820px;margin:0 auto;padding:48px 20px 100px;position:relative;z-index:1;}
+
+/* ANIMATIONS */
+@keyframes fadeUp {from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fadeIn {from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.92)}to{opacity:1;transform:none}}
+@keyframes pulse  {0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.a0{animation:fadeIn  .5s ease both}
+.a1{animation:fadeUp  .65s .08s ease both}
+.a2{animation:fadeUp  .65s .18s ease both}
+.a3{animation:fadeUp  .65s .30s ease both}
+.a4{animation:fadeUp  .65s .44s ease both}
+.a5{animation:scaleIn .7s  .15s ease both}
+.rv {opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.rvL{opacity:0;transform:translateX(-22px);transition:opacity .72s ease,transform .72s ease;}
+.rvS{opacity:0;transform:scale(0.95);transition:opacity .65s ease,transform .65s ease;}
+.rv.on,.rvL.on,.rvS.on{opacity:1;transform:none;}
+.d1{transition-delay:.06s}.d2{transition-delay:.13s}.d3{transition-delay:.20s}.d4{transition-delay:.27s}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px;}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.5px;}
+.logo-dot{color:var(--gold);}
+.pill{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:600;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--gold);border:1px solid var(--gbdr);background:var(--gdim);
+  padding:7px 14px;border-radius:100px;white-space:nowrap;}
+.pdot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pulse 2s infinite;}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;margin-bottom:64px;
+  -webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);
+  mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);}
+.marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite;}
+.marquee-track:hover{animation-play-state:paused;}
+.mtag{font-size:11px;font-weight:600;letter-spacing:.8px;color:var(--c45);
+  padding:0 24px;white-space:nowrap;border-right:1px solid var(--c08);}
+.mtag .mi{color:var(--gold);margin-right:7px;}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;margin-bottom:56px;}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+h1{font-family:var(--serif);font-size:clamp(34px,5vw,54px);font-weight:700;line-height:1.05;margin-bottom:7px;}
+.meta{font-size:12px;color:var(--c20);letter-spacing:.5px;margin-bottom:20px;}
+.bio{font-size:14.5px;line-height:1.84;color:var(--c70);margin-bottom:12px;}
+.bio strong{color:var(--cr);font-weight:600;}
+.hl{color:var(--gold2);font-weight:600;}
+.htags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.htag{font-size:11px;font-weight:500;padding:5px 12px;border-radius:100px;
+  border:1px solid var(--c08);color:var(--c45);background:var(--bg3);}
+
+/* PHOTO */
+.photo-col{flex-shrink:0;}
+.frame{width:148px;height:158px;border-radius:14px;background:var(--bg3);position:relative;overflow:hidden;}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:center 8%;transition:transform .5s;}
+.frame:hover img{transform:scale(1.05);}
+.cr2{position:absolute;width:18px;height:18px;border-color:var(--gold);border-style:solid;z-index:2;}
+.cr2.tl{top:0;left:0;border-width:2.5px 0 0 2.5px;border-radius:3px 0 0 0;}
+.cr2.tr{top:0;right:0;border-width:2.5px 2.5px 0 0;border-radius:0 3px 0 0;}
+.cr2.bl{bottom:0;left:0;border-width:0 0 2.5px 2.5px;border-radius:0 0 0 3px;}
+.cr2.br{bottom:0;right:0;border-width:0 2.5px 2.5px 0;border-radius:0 0 3px 0;}
+
+/* STATS */
+.stats{display:flex;border:1px solid var(--c08);border-radius:14px;overflow:hidden;margin-bottom:64px;}
+.stat{flex:1;padding:18px 8px;text-align:center;border-right:1px solid var(--c08);transition:background .2s;}
+.stat:last-child{border-right:none;}
+.stat:hover{background:var(--bg3);}
+.stn{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:5px;}
+.stl{font-size:10px;font-weight:500;color:var(--c20);letter-spacing:.3px;}
+
+/* SECTION */
+.sec{margin-bottom:64px;}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.sl{font-size:10px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:var(--c20);white-space:nowrap;}
+.sln{flex:1;height:1px;background:var(--c08);}
+
+/* PURPOSE */
+.purpose{background:var(--bg2);border:1px solid var(--gbdr);border-radius:16px;padding:28px 30px;
+  display:flex;align-items:flex-start;gap:18px;margin-bottom:64px;}
+.pi2{font-size:28px;flex-shrink:0;margin-top:2px;}
+.ptitle{font-family:var(--serif);font-size:21px;font-weight:600;margin-bottom:8px;line-height:1.2;}
+.ptext{font-size:13.5px;line-height:1.82;color:var(--c70);}
+.ptext strong{color:var(--gold2);font-weight:600;}
+
+/* TRAITS */
+.traits{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+.trait{background:var(--bg2);border:1px solid var(--c08);border-radius:13px;padding:20px;
+  text-align:center;transition:border-color .2s,background .2s,transform .2s;}
+.trait:hover{border-color:var(--gbdr);background:var(--bg3);transform:translateY(-3px);}
+.ticon{font-size:24px;margin-bottom:10px;}
+.ttitle{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:6px;}
+.tdesc{font-size:12px;line-height:1.72;color:var(--c45);}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px;}
+.timeline::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:1.5px;background:var(--c08);}
+.tjob{position:relative;padding-bottom:28px;}
+.tjob:last-child{padding-bottom:0;}
+.tjob::before{content:'';position:absolute;left:-24px;top:7px;width:10px;height:10px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--gbdr);}
+.tjob.now::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--gdim);}
+.jrole{font-size:14px;font-weight:600;color:var(--cr);margin-bottom:3px;}
+.jdur{font-size:11px;font-weight:500;color:var(--gold);margin-bottom:5px;letter-spacing:.3px;}
+.jdesc{font-size:13px;line-height:1.74;color:var(--c45);}
+
+/* USE CASES */
+.ucases{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+.uc{background:var(--bg2);border:1px solid var(--c08);border-radius:13px;padding:20px;
+  transition:border-color .2s,background .2s,transform .2s;}
+.uc:hover{border-color:var(--gbdr);background:var(--bg3);transform:translateY(-3px);}
+.uc-icon{font-size:24px;margin-bottom:10px;}
+.uc-type{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.uc-title{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px;}
+.uc-list{list-style:none;display:flex;flex-direction:column;gap:4px;}
+.uc-list li{font-size:12px;color:var(--c45);padding-left:13px;position:relative;}
+.uc-list li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:10px;top:1px;}
+
+/* COMPARISON */
+.comp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--c08);}
+.comp-table{width:100%;border-collapse:collapse;min-width:520px;}
+.comp-table th{padding:13px 16px;font-size:11px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;background:var(--bg3);color:var(--c45);text-align:left;white-space:nowrap;}
+.comp-table th.hl2{background:var(--gdim);color:var(--gold2);}
+.comp-table td{padding:13px 16px;font-size:13px;border-top:1px solid var(--c08);vertical-align:middle;}
+.comp-table tr:hover td{background:var(--c04);}
+.comp-table td.feature{font-weight:500;color:var(--c70);}
+.yes{color:#5cb85c;font-weight:700;text-align:center;}
+.no{color:#e05a5a;font-weight:600;text-align:center;opacity:.7;}
+.mid{color:var(--gold);font-weight:600;text-align:center;}
+.hl2-td{background:var(--gdim);border-top:1px solid var(--gbdr) !important;}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.wcard{background:var(--bg2);border:1px solid var(--c08);border-radius:13px;padding:22px;
+  transition:border-color .2s,background .2s,transform .2s;}
+.wcard:hover{border-color:var(--gbdr);background:var(--bg3);transform:translateY(-3px);}
+.wi{font-size:22px;margin-bottom:11px;}
+.wt{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:7px;}
+.wd{font-size:13px;line-height:1.76;color:var(--c45);}
+
+/* PROCESS */
+.pstep{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--c08);}
+.pstep:last-child{border-bottom:none;}
+.pnum{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gbdr);display:flex;align-items:center;
+  justify-content:center;font-family:var(--serif);font-size:13px;font-weight:700;color:var(--gold);flex-shrink:0;margin-top:2px;}
+.pt{font-size:14px;font-weight:600;color:var(--cr);margin-bottom:4px;}
+.pd{font-size:13px;line-height:1.76;color:var(--c45);}
+
+/* PROJECTS */
+.projs{display:flex;flex-direction:column;gap:11px;}
+.proj{background:var(--bg2);border:1px solid var(--c08);border-radius:13px;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+.proj:hover,.proj.open{border-color:var(--gbdr);}
+.ptop{display:flex;align-items:center;gap:13px;padding:18px 20px;}
+.pico{width:44px;height:44px;border-radius:10px;background:var(--bg3);border:1px solid var(--c08);
+  display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.pinf{flex:1;min-width:0;}
+.pnm{font-family:var(--serif);font-size:17px;font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.badge{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  color:var(--gold);background:var(--gdim);border:1px solid var(--gbdr);padding:2px 8px;border-radius:100px;}
+.ptg{font-size:12px;color:var(--c20);}
+.parr{font-size:20px;color:var(--gold);flex-shrink:0;transition:transform .25s;user-select:none;line-height:1;}
+.proj.open .parr{transform:rotate(45deg);}
+.pbody{padding:0 20px 20px;border-top:1px solid var(--c08);display:none;}
+.proj.open .pbody{display:block;animation:fadeUp .2s ease both;}
+.pstory{font-size:13px;line-height:1.82;color:var(--c70);margin:14px 0 12px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{font-size:11px;font-weight:500;padding:4px 11px;border-radius:100px;border:1px solid var(--c08);color:var(--c45);background:var(--bg3);}
+.chip.g{color:var(--gold2);border-color:var(--gbdr);background:var(--gdim);}
+
+/* SERVICES */
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+.svc{background:var(--bg2);border:1px solid var(--c08);border-radius:13px;padding:22px;transition:border-color .2s,transform .2s;}
+.svc:hover{border-color:var(--gbdr);transform:translateY(-3px);}
+.sv-tier{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:9px;}
+.sv-nm{font-family:var(--serif);font-size:17px;margin-bottom:5px;}
+.sv-pr{font-size:13px;font-weight:700;color:var(--gold2);margin-bottom:9px;}
+.sv-dt{font-size:12px;color:var(--c20);line-height:1.65;}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:9px;}
+.fitem{background:var(--bg2);border:1px solid var(--c08);border-radius:12px;overflow:hidden;transition:border-color .2s;}
+.fitem:hover,.fitem.open{border-color:var(--gbdr);}
+.fq{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;cursor:pointer;}
+.fq-text{font-size:13.5px;font-weight:600;color:var(--cr);flex:1;}
+.fq-arr{font-size:20px;color:var(--gold);transition:transform .25s;flex-shrink:0;line-height:1;}
+.fitem.open .fq-arr{transform:rotate(45deg);}
+.fa{font-size:13.5px;line-height:1.8;color:var(--c70);display:none;
+  padding:16px 20px;border-top:1px solid var(--c08);}
+.fitem.open .fa{display:block;animation:fadeUp .2s ease both;}
+
+/* TESTIMONIAL */
+.testi{background:var(--bg2);border:1px solid var(--c08);border-radius:13px;padding:28px;}
+.tq{font-family:var(--serif);font-size:48px;color:var(--gold);line-height:.42;margin-bottom:14px;display:block;}
+.tt{font-size:14.5px;line-height:1.86;color:var(--c70);font-style:italic;margin-bottom:20px;}
+.ta{display:flex;align-items:center;gap:12px;}
+.ta-dot{width:36px;height:36px;border-radius:50%;background:var(--gdim);border:1px solid var(--gbdr);
+  display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.ta-nm{font-size:13px;font-weight:600;}
+.ta-rl{font-size:11px;color:var(--c20);margin-top:2px;}
+
+/* CONTACT */
+.cbox{background:var(--bg2);border:1px solid var(--gbdr);border-radius:16px;padding:36px;position:relative;overflow:hidden;}
+.cbox::before{content:'';position:absolute;top:-90px;right:-90px;width:280px;height:280px;
+  background:radial-gradient(circle,rgba(201,146,42,0.1) 0%,transparent 70%);pointer-events:none;}
+.cbox::after{content:'';position:absolute;bottom:-70px;left:-70px;width:220px;height:220px;
+  background:radial-gradient(circle,rgba(201,146,42,0.06) 0%,transparent 70%);pointer-events:none;}
+.ctitle{font-family:var(--serif);font-size:30px;font-weight:700;margin-bottom:10px;position:relative;}
+.csub{font-size:14px;color:var(--c45);line-height:1.82;margin-bottom:20px;max-width:440px;position:relative;}
+.gbox{display:flex;align-items:flex-start;gap:12px;background:var(--bg3);border:1px solid var(--c08);
+  border-radius:11px;padding:14px 16px;margin-bottom:24px;position:relative;}
+.gicon{font-size:17px;flex-shrink:0;margin-top:2px;}
+.gtext{font-size:12.5px;line-height:1.72;color:var(--c45);}
+.gtext strong{color:var(--cr);}
+
+/* CONTACT BUTTONS GRID */
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;}
+.cbtn{display:flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--sans);font-size:13px;font-weight:600;padding:13px 16px;border-radius:10px;
+  border:none;cursor:pointer;transition:opacity .15s,transform .15s;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;}
+.cbtn:hover{opacity:.78;transform:translateY(-2px);}
+.cbtn svg{width:17px;height:17px;flex-shrink:0;}
+
+/* BUTTON COLORS */
+.cbtn-email  {background:var(--gold);color:#0C0C0A;}
+.cbtn-wa     {background:#25D366;color:#fff;}
+.cbtn-viber  {background:#7360F2;color:#fff;}
+.cbtn-li     {background:#0A66C2;color:#fff;}
+.cbtn-fb     {background:#1877F2;color:#fff;}
+
+/* BACK TO TOP */
+.top-btn{position:fixed;bottom:24px;right:24px;z-index:100;width:44px;height:44px;border-radius:50%;
+  background:var(--bg3);border:1px solid var(--c08);color:var(--gold);font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s,transform .2s;
+  pointer-events:none;-webkit-tap-highlight-color:transparent;}
+.top-btn.show{opacity:1;pointer-events:all;}
+.top-btn:hover{transform:translateY(-3px);}
+
+/* FOOTER */
+footer{margin-top:64px;text-align:center;font-size:11px;color:var(--c20);letter-spacing:.4px;line-height:1.8;}
+footer span{color:var(--gold);}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+@media(max-width:660px){
+  .page{padding:40px 16px 100px;}
+  .hero{grid-template-columns:1fr;gap:28px;}
+  .photo-col{order:-1;}
+  .frame{width:120px;height:128px;}
+  .traits{grid-template-columns:1fr 1fr;}
+  .ucases{grid-template-columns:1fr 1fr;}
+  .svcs{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .cbtns{grid-template-columns:1fr 1fr;}
+  .purpose{flex-direction:column;gap:12px;padding:22px 20px;}
+}
+@media(max-width:440px){
+  h1{font-size:32px;}
+  .traits{grid-template-columns:1fr;}
+  .ucases{grid-template-columns:1fr;}
+  .svcs{grid-template-columns:1fr;}
+  .stats .stl{font-size:9px;}
+  .stn{font-size:22px;}
+  .cbtns{grid-template-columns:1fr;}
+}
+@media(min-width:661px){
+  .cbtns{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<!-- BACK TO TOP -->
+<button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8679;</button>
+
+<div class="page">
+
+<!-- NAV -->
+<nav class="a0">
+  <span class="logo">RJC<span class="logo-dot">.</span></span>
+  <span class="pill"><span class="pdot"></span>Available for Projects</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="eyebrow a1">No-Code App Builder &middot; San Pedro, Laguna</p>
+    <h1 class="a2">Robert James<br>Cabansay</h1>
+    <p class="meta a2">26 years old &nbsp;&middot;&nbsp; Product Builder &nbsp;&middot;&nbsp; Freelancer</p>
+    <p class="bio a3">I've worn a lot of hats &mdash; barista, HR specialist, financial advisor, real estate agent. Every role taught me the same thing: <strong>people just want someone who listens, understands their problem, and actually helps.</strong></p>
+    <p class="bio a3">That's exactly what I bring to every app I build. I started with <span class="hl">Checkout Hub</span> &mdash; a tool I made for my own business &mdash; and now I help Filipino entrepreneurs <strong>replace chaos with clarity.</strong></p>
+    <div class="htags a4">
+      <span class="htag">POS Systems</span><span class="htag">Inventory Trackers</span>
+      <span class="htag">Sales Dashboards</span><span class="htag">Business Apps</span>
+    </div>
+  </div>
+  <div class="photo-col a5">
+    <div class="frame">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAUFBQUFBQUGBgUICAcICAsKCQkKCxEMDQwNDBEaEBMQEBMQGhcbFhUWGxcpIBwcICkvJyUnLzkzMzlHREddXX0BBQUFBQUFBQYGBQgIBwgICwoJCQoLEQwNDA0MERoQExAQExAaFxsWFRYbFykgHBwgKS8nJScvOTMzOUdER11dff/CABEIAbABsAMBIgACEQEDEQH/xAAxAAEAAgMBAQAAAAAAAAAAAAAAAQIDBAUGBwEBAQEBAQAAAAAAAAAAAAAAAAECAwT/2gAMAwEAAhADEAAAAvZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOdxT1bxGBPfPCbC+zea7xnAAAAAAAAAAAAAAAAAAAAAOQW8ny8RGStTYx4xkrWC18Q9X6/5P1D6MAAAAAAAAAAAAAAAAAAADT+be38GTWILRl2ZrRdrPm+feqqeWdvm2a02rqem9r8m9MnswAAAAAAAAAAAAAAAAAAcT5/7fw5HVx+o59abts/Pphy3vZamXDrOHn9LDz15fl+w4m5wrq9uP0jp/MPp6AAAAAAAAAAAAAAAAAAeO8r6Lky93oa3Q4ejNli9kzS1mTDmxWYMeXBz3TmdLXjyeDf0fTwfQ/nX0O57AAAAAAAAAAAAAAAAABU8z57Z1s6z48kY6dLt+R6k138Wnx02tTJlqufHiTey8LYza8H1PndZ1fpXzn6l15ZQAAAAAAAAAAAAAAAAMeQeAy+140156LTy7Zc07sbFN/nnM1e5o1h2HTmePbuaC8Pn9zhbzsfSPHex1gNZAAAAAAAAAAAAAAAAAcPrecx0tZk49p3MGxqbOltxrOClJzYyUquTnZq4uLk9jQ1Nv0fF9FvAdeIAAAAAAAAAAAAAAAAGlwvQ+b49uvOG+N86sbLU4N+LMOzmJbHeJMWDJhl1cOWmr2uprbPXzhvIAAAAAAAAAAAAAAAADxns/N8+mPEnj2meZu63vWpjrajnZM46eO2PMnFnwGnsanU6Z7o78AAAAAAAAAAAAAAAAAAGvsI8XtdPgcPRvWr0M61drPbUxSwZkYaVl2NRrFOvxul1x6UduIAAAAAAAAAAAAAAAAAADkddL43o7fn+Hf0V+PeXd1dXTjcpri9a4tZpzt7k9uP0ze+dfRdQAAAAAAAAAAAAAAAAAAAB4P2/z7OstrbPHtpZNnChE75RE4t409HJGk+i87U+qZPlfoD2jR3lAAAAAAAAAAAAAAAAHNOlyPEaJ1I53Slja0Zxd+2PJcrMtmHm9Hi2VtW9tIhVkwN/QHq+x89R9WfLeoe+ea9CZAoAAAAAAAAAAAGv8z6XFIJM+zamVMsWM+zqbKbd78DWdaiViZoVmVsxMIlIAAtUek9V8wvH1N5D16goAAAAAAAADldXwx5+lhTawbxactsscZxO7bNrPL5GbCJipkxVLlgsmJBMwiRElkJggD0Hnpl+qtXaaAAAAAAAAAfNPpfzI0rwTb7WDZuceDcxmDapspfl9LzC44lKkJJIratEoIFkElCpiYITUBfW+p8J7uUFAAAAAAAAfKfofzonZ1evc78xa5it8UX2sGQ5nItWaTEk5KTVLQkRMKkKWrYhWDIQWFkVmFgR2fffL/qCgoAAAAAAAHm/F+r8olvQcfs6zkmmRK4c+mb3O3fPRUTUzGQtiSImEJgBazMDHloTESTNQTAA974Lrr78KAAAAAAAB4vzfU5Sdfbx21zzVmVjR29Mw6dqypiZZhYRJESIAJKhUIImtlJlAsiJLEwPpm15D18oKAAAAAAKnyykSneonXPYy0tGro21FxTCamQm0SkJgJgiUAEJqpErSa2JtWUtACKQGX6f8r9fL6cKAAAAAA1NvQPmtq5rnqRFLjoGGOfpbOq1Yyy0mtiZEQAgElUws1moKrW9LFrUvZMIEhEWFdjBEfVLeP9gv/8QAAv/aAAwDAQACAAMAAAAh8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888878088888888888888888888883v/fDw88888888888888888888ZNwxHDwU8888888888888888888xlMqFH2qc888888888888888888X1ZbpYbku888888888888888884vuop4Bo39888888888888888888BNWyUL1gx888888888888888888U3MRnsyVd888888888888888888+ldIXT1k/888888888888888888oiLfHi4l8888888888888888888vFHM3tO0888888888888888888888Sksog9U88888888888888888888kpmHNbH5088888888888888884tYDCgLKVo0ey58888888888888c9DezF/zcJ5MsYj98888888888on8baEn7eNBSCNDJD88888888884rPjHUfiCMiW3dohwd888888888gtZT+euInuiuLqhg6c8888888883sY8nGaCXnGmifO2CG888888888r50YlCi7bvreDKyNcN188888884OBqPKCLnznT2KCnaMR+88888888dDDWymmbn72DGn9Ek4X1//EADIQAAIBAwMBBwQBBAIDAAAAAAECAwAEEQUSIRAGExQgMDFQIjJAQVEVIyQ0FkIzNZD/2gAIAQEAAQcC84AUAf8AxeutZsbXibtMxqftBdyqF/rWobMR67fpX/JLzOYO0qcC3vrS6+N1TV007at5rt5eIY6Xii9cdM1mkkZSDp/aCSLbHBcQ3Kb/AInVdXSxBjmaaZ2kwR1zWfLmtN1GWwlyrK6q3w+p3vgbVpHcuzMTWaz5MVjy6DqncP4f3+H7SqpsozR6LEzUtm5pLDIoaYWFDRiwptG4qfS5FyWt3Wip6K2050fV3hxD8N2jA8ACelrZF8GGyjXFCBBXciljArFEUwFTWqSZqe025qWIjoGIrS9ThuraMfC9p5XWC3jqwt+9bdGgUUlDHUU3vRpqmXOau4hzTDpZSxw3MLoVZFPwnaiUNNbxKNxAtoxEgCc4pFoDyNRNGjVynFOuDRpa0H/RHwvaVAt8DZpmXMS5pFAodM0DWRiiM0y17UanXKGp1w1NQ960CB4bLPwnaeCPZBPalYo9z6hKOFurjOba7YkVE+UFZqSYIKm1cqSP6pcE0NRmoX9LOr171fwf9m96/daKSdNt/hLi4jtYXm1fUF1OeIeEmXavgozXgI6EF1DzZagrKwurvwtt34t7y9/uDT7RKWztzXgYAaks3AqIyVa3jOlSskkZqVOaRdzgWcZhtYI/g7u3S7t5YNLguFe7a5ukuZTI0vtXiI12iKUS7qit079nlW1a3KSjhjcSbMAXZt5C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" alt="Robert James Cabansay"/>
+      <div class="cr2 tl"></div><div class="cr2 tr"></div>
+      <div class="cr2 bl"></div><div class="cr2 br"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap rv" style="margin-bottom:64px;">
+  <div class="marquee-track">
+    <span class="mtag"><span class="mi">&#9889;</span>Fast Delivery</span>
+    <span class="mtag"><span class="mi">&#127919;</span>Custom-Built</span>
+    <span class="mtag"><span class="mi">&#128176;</span>One-Time Payment</span>
+    <span class="mtag"><span class="mi">&#128066;</span>Good Listener</span>
+    <span class="mtag"><span class="mi">&#127470;&#127469;</span>PH-Based</span>
+    <span class="mtag"><span class="mi">&#128722;</span>POS Systems</span>
+    <span class="mtag"><span class="mi">&#129309;</span>Client-First</span>
+    <span class="mtag"><span class="mi">&#9989;</span>No Code Needed</span>
+    <span class="mtag"><span class="mi">&#128202;</span>Business Trackers</span>
+    <span class="mtag"><span class="mi">&#9889;</span>Fast Delivery</span>
+    <span class="mtag"><span class="mi">&#127919;</span>Custom-Built</span>
+    <span class="mtag"><span class="mi">&#128176;</span>One-Time Payment</span>
+    <span class="mtag"><span class="mi">&#128066;</span>Good Listener</span>
+    <span class="mtag"><span class="mi">&#127470;&#127469;</span>PH-Based</span>
+    <span class="mtag"><span class="mi">&#128722;</span>POS Systems</span>
+    <span class="mtag"><span class="mi">&#129309;</span>Client-First</span>
+    <span class="mtag"><span class="mi">&#9989;</span>No Code Needed</span>
+    <span class="mtag"><span class="mi">&#128202;</span>Business Trackers</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="rv" style="margin-bottom:64px;">
+  <div class="stats">
+    <div class="stat"><div class="stn">3</div><div class="stl">Apps Built</div></div>
+    <div class="stat"><div class="stn">4</div><div class="stl">Industries</div></div>
+    <div class="stat"><div class="stn">PH</div><div class="stl">Laguna Based</div></div>
+    <div class="stat"><div class="stn">&#8734;</div><div class="stl">Problems to Solve</div></div>
+  </div>
+</div>
+
+<!-- PURPOSE -->
+<div class="rv purpose">
+  <div class="pi2">&#127807;</div>
+  <div>
+    <div class="ptitle">My purpose: help Filipino businesses thrive.</div>
+    <p class="ptext">I've seen how much time small business owners waste on manual work. I build <strong>affordable, custom apps</strong> that give them back their time &mdash; so they can focus on growing, not just managing.</p>
+  </div>
+</div>
+
+<!-- WHAT I BRING -->
+<section class="sec">
+  <div class="rv sh"><span class="sl">What I Bring</span><div class="sln"></div></div>
+  <div class="traits">
+    <div class="rv d1 trait"><div class="ticon">&#129513;</div><div class="ttitle">Resourceful</div><div class="tdesc">No coding background &mdash; but I built three fully working apps. When there's no path, I find one.</div></div>
+    <div class="rv d2 trait"><div class="ticon">&#127897;</div><div class="ttitle">Communicator</div><div class="tdesc">HR, real estate, finance &mdash; I've always led with clear, honest communication that builds trust fast.</div></div>
+    <div class="rv d3 trait"><div class="ticon">&#128066;</div><div class="ttitle">Good Listener</div><div class="tdesc">I ask the right questions and truly hear the answers. The best apps start with understanding the problem.</div></div>
+    <div class="rv d1 trait"><div class="ticon">&#127919;</div><div class="ttitle">Purpose-Driven</div><div class="tdesc">I don't just build apps &mdash; I build tools that make a real daily difference in how businesses operate.</div></div>
+    <div class="rv d2 trait"><div class="ticon">&#129309;</div><div class="ttitle">Client-First</div><div class="tdesc">Every role I've had was about serving people well. That mentality carries into every project.</div></div>
+    <div class="rv d3 trait"><div class="ticon">&#128260;</div><div class="ttitle">Adaptable</div><div class="tdesc">I've thrived in customer service, HR, finance, and sales. I adapt fast and deliver regardless of the challenge.</div></div>
+  </div>
+</section>
+
+<!-- MY JOURNEY -->
+<section class="sec">
+  <div class="rv sh"><span class="sl">My Journey</span><div class="sln"></div></div>
+  <div class="timeline">
+    <div class="rvL d1 tjob"><div class="jrole">&#9749; Barista</div><div class="jdur">8 months</div><div class="jdesc">Learned patience, customer service, and the art of listening. Every shift was a masterclass in reading people and responding with genuine care.</div></div>
+    <div class="rvL d2 tjob"><div class="jrole">&#128101; HR Sourcing Specialist</div><div class="jdur">4 months</div><div class="jdesc">Sharpened communication and people-matching skills. Learned to quickly understand what a business truly needs &mdash; a skill I apply to every client project.</div></div>
+    <div class="rvL d3 tjob"><div class="jrole">&#128200; Financial Advisor</div><div class="jdur">1 year</div><div class="jdesc">Helped clients understand finances and make smart decisions. Gave me deep appreciation for why business tracking tools matter enormously.</div></div>
+    <div class="rvL d4 tjob"><div class="jrole">&#127968; Real Estate Salesperson</div><div class="jdur">Previous role</div><div class="jdesc">Mastered understanding what clients truly need, building trust quickly, and closing with honesty. Sharpened every people skill I have.</div></div>
+    <div class="rvL tjob now"><div class="jrole">&#9889; No-Code App Builder</div><div class="jdur">Now &mdash; Freelancer</div><div class="jdesc">Everything clicked. Each job built a skill: listen (barista), match needs (HR), understand finances (advisor), earn trust (real estate). Now I use all of it to build apps that genuinely help businesses grow.</div></div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="sec">
+  <div class="rv sh"><span class="sl">I Can Build This For You</span><div class="sln"></div></div>
+  <div class="ucases">
+    <div class="rv d1 uc"><div class="uc-icon">&#127869;</div><div class="uc-type">Food &amp; Beverage</div><div class="uc-title">Cafes, Carinderias &amp; Restaurants</div><ul class="uc-list"><li>Daily sales tracker</li><li>Ingredient inventory</li><li>Order management</li><li>Expense log</li><li>Profit dashboard</li></ul></div>
+    <div class="rv d2 uc"><div class="uc-icon">&#128717;</div><div class="uc-type">Retail &amp; Sari-Sari</div><div class="uc-title">Shops, Boutiques &amp; Stores</div><ul class="uc-list"><li>POS &amp; checkout</li><li>Product catalog</li><li>Stock alerts</li><li>Customer receipts</li><li>Sales reports</li></ul></div>
+    <div class="rv d3 uc"><div class="uc-icon">&#9986;</div><div class="uc-type">Service Businesses</div><div class="uc-title">Salons, Clinics &amp; Repair</div><ul class="uc-list"><li>Appointment tracker</li><li>Service price list</li><li>Client records</li><li>Income summary</li><li>Expense tracker</li></ul></div>
+    <div class="rv d1 uc"><div class="uc-icon">&#128666;</div><div class="uc-type">Trading &amp; Wholesale</div><div class="uc-title">Suppliers &amp; Distributors</div><ul class="uc-list"><li>Purchase order log</li><li>Supplier tracker</li><li>Delivery monitoring</li><li>Payables tracker</li><li>Stock in / out</li></ul></div>
+    <div class="rv d2 uc"><div class="uc-icon">&#127979;</div><div class="uc-type">Freelancers &amp; Tutors</div><div class="uc-title">Coaches &amp; Creatives</div><ul class="uc-list"><li>Client tracker</li><li>Invoice generator</li><li>Session logger</li><li>Income vs expenses</li><li>Portfolio tracker</li></ul></div>
+    <div class="rv d3 uc"><div class="uc-icon">&#128188;</div><div class="uc-type">Any Small Business</div><div class="uc-title">Custom to Your Workflow</div><ul class="uc-list"><li>Tell me your problem</li><li>I'll design it</li><li>Built around your flow</li><li>No template, ever</li><li>Yours forever</li></ul></div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="sec">
+  <div class="rv sh"><span class="sl">How I Compare</span><div class="sln"></div></div>
+  <div class="rv comp-wrap">
+    <table class="comp-table">
+      <thead><tr>
+        <th style="width:36%">What you're evaluating</th>
+        <th class="hl2">&#9889; Robert (Me)</th>
+        <th>&#128187; Hire a Developer</th>
+        <th>&#128230; Generic App</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="feature">Cost</td><td class="hl2-td mid">&#8369;3K&ndash;18K+</td><td class="no">&#8369;50K&ndash;200K+</td><td class="mid">Monthly fee</td></tr>
+        <tr><td class="feature">Built for your business</td><td class="hl2-td yes">&#10003; 100%</td><td class="yes">&#10003; Yes</td><td class="no">&#10007; Generic</td></tr>
+        <tr><td class="feature">You own it forever</td><td class="hl2-td yes">&#10003; Always</td><td class="yes">&#10003; Usually</td><td class="no">&#10007; Subscription</td></tr>
+        <tr><td class="feature">Delivery time</td><td class="hl2-td yes">1&ndash;2 weeks</td><td class="no">2&ndash;6 months</td><td class="mid">Instant (limited)</td></tr>
+        <tr><td class="feature">Knows PH business</td><td class="hl2-td yes">&#10003; Deep</td><td class="mid">&#8764; Depends</td><td class="no">&#10007; No</td></tr>
+        <tr><td class="feature">Speaks Filipino</td><td class="hl2-td yes">&#10003; Yes</td><td class="mid">&#8764; Sometimes</td><td class="no">&#10007; No</td></tr>
+        <tr><td class="feature">Ongoing support</td><td class="hl2-td yes">&#10003; Included</td><td class="no">Extra cost</td><td class="mid">Ticket system</td></tr>
+        <tr><td class="feature">No setup required</td><td class="hl2-td yes">&#10003; Zero</td><td class="no">Setup needed</td><td class="mid">Some setup</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section class="sec">
+  <div class="rv sh"><span class="sl">Why Work With Me</span><div class="sln"></div></div>
+  <div class="why-grid">
+    <div class="rv d1 wcard"><div class="wi">&#9889;</div><div class="wt">Fast Turnaround</div><div class="wd">Most projects delivered in 1&ndash;2 weeks. No vague timelines &mdash; you get a working app fast.</div></div>
+    <div class="rv d2 wcard"><div class="wi">&#127919;</div><div class="wt">Built Around You</div><div class="wd">I don't use templates. Every app is designed around how your specific business works.</div></div>
+    <div class="rv d3 wcard"><div class="wi">&#128176;</div><div class="wt">One-Time Payment</div><div class="wd">No subscriptions. Pay once, own it forever. No strings attached, ever.</div></div>
+    <div class="rv d4 wcard"><div class="wi">&#127470;&#127469;</div><div class="wt">Knows PH Business</div><div class="wd">Sari-sari stores, group chat orders, palengke suppliers &mdash; I build for how Filipinos actually run businesses.</div></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec">
+  <div class="rv sh"><span class="sl">How It Works</span><div class="sln"></div></div>
+  <div class="rvL d1 pstep"><div class="pnum">01</div><div><div class="pt">Tell me your problem</div><div class="pd">Walk me through what's slowing you down. I listen carefully and ask the right questions to understand the full picture.</div></div></div>
+  <div class="rvL d2 pstep"><div class="pnum">02</div><div><div class="pt">I design the solution</div><div class="pd">I map out exactly the app you need. No bloat &mdash; just the cleanest answer to your actual problem.</div></div></div>
+  <div class="rvL d3 pstep"><div class="pnum">03</div><div><div class="pt">You test a working demo</div><div class="pd">Within days, you get a live version to try. We refine it together until every detail fits.</div></div></div>
+  <div class="rvL d4 pstep"><div class="pnum">04</div><div><div class="pt">You receive the full app</div><div class="pd">Delivered clean and ready to use. I walk you through every feature so your team hits the ground running.</div></div></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec">
+  <div class="rv sh"><span class="sl">Products I've Built</span><div class="sln"></div></div>
+  <div class="projs">
+    <div class="rv d1 proj" onclick="this.classList.toggle('open')">
+      <div class="ptop"><div class="pico">&#128722;</div><div class="pinf"><div class="pnm">Checkout Hub <span class="badge">Origin Project</span></div><div class="ptg">E-commerce checkout &amp; point-of-sale platform</div></div><span class="parr">+</span></div>
+      <div class="pbody"><p class="pstory">Built for my own business because no existing tool worked the way I needed. It grew into a full POS and checkout system with product catalog, live orders, inventory, customer receipts, and a complete owner dashboard.</p>
+        <div class="chips"><span class="chip g">Product Catalog</span><span class="chip g">Live Orders</span><span class="chip">POS System</span><span class="chip">Inventory</span><span class="chip">Sales Invoice</span><span class="chip">Receipts</span><span class="chip">Owner Dashboard</span></div></div>
+    </div>
+    <div class="rv d2 proj" onclick="this.classList.toggle('open')">
+      <div class="ptop"><div class="pico">&#127807;</div><div class="pinf"><div class="pnm">BudtenderPH</div><div class="ptg">Cannabis retail management for the Philippine market</div></div><span class="parr">+</span></div>
+      <div class="pbody"><p class="pstory">Industry-specific retail platform for cannabis dispensaries in the Philippines. Full workflow &mdash; inventory, sales, expenses, reporting, and backup &mdash; built around local business realities.</p>
+        <div class="chips"><span class="chip g">Inventory Tracker</span><span class="chip g">Sales Log</span><span class="chip">Expense Tracker</span><span class="chip">Transactions</span><span class="chip">P&amp;L Reports</span><span class="chip">Backup</span><span class="chip">CSV Export</span></div></div>
+    </div>
+    <div class="rv d3 proj" onclick="this.classList.toggle('open')">
+      <div class="ptop"><div class="pico">&#128202;</div><div class="pinf"><div class="pnm">YoungMinds Tracker</div><div class="ptg">Business operations tracker with multi-tab reporting</div></div><span class="parr">+</span></div>
+      <div class="pbody"><p class="pstory">Comprehensive business tracker for owners who need one clean place for everything. Sales, expenses, inventory, and P&amp;L with full export and offline backup.</p>
+        <div class="chips"><span class="chip g">Sales Dashboard</span><span class="chip g">Expense Tracking</span><span class="chip">Inventory Tab</span><span class="chip">P&amp;L Reports</span><span class="chip">Sales Invoice</span><span class="chip">Backup</span><span class="chip">Export</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec">
+  <div class="rv sh"><span class="sl">What I Offer</span><div class="sln"></div></div>
+  <div class="svcs">
+    <div class="rvS d1 svc"><div class="sv-tier">Starter</div><div class="sv-nm">Single Tool</div><div class="sv-pr">&#8369;3,000 &ndash; &#8369;6,000</div><div class="sv-dt">One-purpose tracker. Perfect for businesses just going digital.</div></div>
+    <div class="rvS d2 svc"><div class="sv-tier">Standard</div><div class="sv-nm">Full Tracker</div><div class="sv-pr">&#8369;8,000 &ndash; &#8369;15,000</div><div class="sv-dt">Multi-tab app: sales, P&amp;L, inventory, and exports.</div></div>
+    <div class="rvS d3 svc"><div class="sv-tier">Custom</div><div class="sv-nm">Bespoke App</div><div class="sv-pr">&#8369;18,000+</div><div class="sv-dt">Industry-specific platform built around your exact workflow.</div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec">
+  <div class="rv sh"><span class="sl">Frequently Asked Questions</span><div class="sln"></div></div>
+  <div class="faq">
+    <div class="rv d1 fitem" onclick="this.classList.toggle('open')"><div class="fq"><span class="fq-text">Do I need to know anything about technology?</span><span class="fq-arr">+</span></div><div class="fa">Not at all. Just tell me your problem in plain language. I handle all the technical side and walk you through the app until you're fully comfortable using it.</div></div>
+    <div class="rv d2 fitem" onclick="this.classList.toggle('open')"><div class="fq"><span class="fq-text">What if I need changes after delivery?</span><span class="fq-arr">+</span></div><div class="fa">Minor adjustments are included. Bigger additions are discussed as a small separate project at a fair price. I don't disappear after delivery.</div></div>
+    <div class="rv d3 fitem" onclick="this.classList.toggle('open')"><div class="fq"><span class="fq-text">How do we communicate?</span><span class="fq-arr">+</span></div><div class="fa">However works best for you &mdash; Viber, WhatsApp, Messenger, or email. I give regular updates and share demos early so there are no surprises.</div></div>
+    <div class="rv d4 fitem" onclick="this.classList.toggle('open')"><div class="fq"><span class="fq-text">Can I see it before paying in full?</span><span class="fq-arr">+</span></div><div class="fa">Yes. We start with a downpayment, and I share a working demo before you pay the balance. You only pay in full once you're happy with it.</div></div>
+    <div class="rv d1 fitem" onclick="this.classList.toggle('open')"><div class="fq"><span class="fq-text">Will it work on my phone?</span><span class="fq-arr">+</span></div><div class="fa">Yes. All apps work on phone, tablet, and desktop &mdash; no installation needed. Just open it in any browser.</div></div>
+    <div class="rv d2 fitem" onclick="this.classList.toggle('open')"><div class="fq"><span class="fq-text">Is my business data safe?</span><span class="fq-arr">+</span></div><div class="fa">Your data stays on your own device. I don't store or access your business information. Apps include backup and restore features so you're always in control.</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="sec">
+  <div class="rv sh"><span class="sl">What Clients Say</span><div class="sln"></div></div>
+  <div class="rv testi">
+    <span class="tq">&ldquo;</span>
+    <p class="tt">Robert built us a custom inventory and sales tracker in under two weeks. What used to take an hour every night now takes five minutes. Simple, fast, and built exactly around how we work &mdash; we didn't have to change anything. He listened, delivered, and made sure we understood every part of it.</p>
+    <div class="ta"><div class="ta-dot">&#128100;</div><div><div class="ta-nm">Small Business Owner</div><div class="ta-rl">Retail Shop &middot; Philippines</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec">
+  <div class="rv sh"><span class="sl">Get in Touch</span><div class="sln"></div></div>
+  <div class="rv cbox">
+    <div class="ctitle">Ready to build something?</div>
+    <p class="csub">Tell me what's slowing your business down. I'll figure out how to fix it &mdash; clearly, affordably, and fast.</p>
+    <div class="gbox">
+      <div class="gicon">&#129309;</div>
+      <div class="gtext"><strong>My commitment:</strong> I don't disappear after delivery. Your business running smoothly is the real goal.</div>
+    </div>
+    <div class="cbtns">
+      <!-- Email -->
+      <a class="cbtn cbtn-email" href="mailto:rjamscxx@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        Email Me
+      </a>
+      <!-- WhatsApp -->
+      <a class="cbtn cbtn-wa" href="https://wa.me/639764086021" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <!-- Viber -->
+      <a class="cbtn cbtn-viber" href="viber://chat?number=%2B639764086021" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.4 0C6.39.04 2.3 2.19 1.64 7.61c-.26 2.17-.18 4.5.49 6.59.74 2.29 2.43 3.56 4.64 4.22.54.16 1.09.27 1.65.34v2.56c0 .49.41.68.73.41l2.33-2.05c1.04.07 2.09-.01 3.1-.24 3.43-.77 5.68-3.13 6.25-6.64.21-1.3.24-2.61.07-3.91C19.7 3.11 16.6.04 11.4 0zm4.97 15.42c-.51.56-1.17.96-1.88 1.17-.36.1-.74.15-1.12.14-.29 0-.56-.05-.83-.14-2.59-.79-4.69-2.69-5.74-5.19-.48-1.14-.67-2.38-.54-3.61.12-1.1.57-2.1 1.32-2.85.32-.32.73-.52 1.17-.56.44-.04.88.1 1.22.38.39.32 1.62 2.14 1.62 2.55 0 .3-.15.57-.41.73-.19.12-.39.21-.58.32-.29.17-.37.5-.23.79.68 1.43 1.84 2.43 3.33 2.91.37.12.78.02 1.02-.28.35-.43.74-.87.84-.87.41 0 2.14 1.43 2.23 1.85.09.42-.15.87-.42 1.22z"/></svg>
+        Viber
+      </a>
+      <!-- LinkedIn -->
+      <a class="cbtn cbtn-li" href="https://www.linkedin.com/in/robert-james-cabansay-197a80160" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <!-- Facebook -->
+      <a class="cbtn cbtn-fb" href="https://www.facebook.com/share/1AXV6YLCHg/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built by <span>Robert James Cabansay</span> &middot; San Pedro, Laguna &middot; 2025<br>
+  <span style="font-size:10px;color:var(--c20);display:block;margin-top:5px;">No-Code App Builder &middot; Helping Filipino Businesses Thrive</span>
+</footer>
+
+</div>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv,.rvL,.rvS').forEach(el => obs.observe(el));
+
+// Back to top
+const tb = document.getElementById('topBtn');
+window.addEventListener('scroll', () => tb.classList.toggle('show', window.scrollY > 500), { passive: true });
+</script>
+</body>
+</html>
